@@ -48,9 +48,10 @@ listing is live in your assistant, add the server by its address.
 |---|---|---|
 | Claude | Customize, Connectors, Add custom connector, then paste the server address | Add Rodan from the Claude directory |
 | Claude Code | `/plugin marketplace add rodan-labs/rodan-mcp-plugin`, then `/plugin install rodan@rodan` | The same |
-| ChatGPT | Add the server address as a custom app, if your plan allows | Add Rodan from the ChatGPT directory |
+| ChatGPT | If your plan allows custom apps, turn on developer mode in ChatGPT settings, under Apps, then create an app named Rodan with the server address and OAuth authentication | Add Rodan from the ChatGPT directory |
 | Cursor | Copy [`plugins/cursor/mcp.json`](plugins/cursor/mcp.json) into `.cursor/mcp.json` | Add Rodan from the Cursor marketplace |
-| Gemini | Not available until Google lists Rodan | Type `@Rodan` in Gemini |
+| Gemini CLI | `gemini mcp add --scope user --transport http rodan https://mcp.rodananalytics.com/mcp`, then `/mcp auth rodan` to sign in | The same |
+| Gemini app | Not available until Google lists Rodan | Type `@Rodan` in Gemini |
 
 The first time a tool runs, your assistant opens the Rodan sign-in page. Sign in, approve the
 access it asks for and return to your chat.
