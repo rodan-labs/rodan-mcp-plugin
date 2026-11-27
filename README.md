@@ -8,6 +8,8 @@ Rodan is operated by [Rodan Analytics Limited](https://rodananalytics.com). You 
 your Rodan account, and you see only the apps your account has. The first app is
 [OmniaGraph](https://omniagraph.com).
 
+Documentation: [rodan.io/mcp](https://rodan.io/mcp)
+
 ## What you can do
 
 OmniaGraph runs monitors: repeated research on the markets, companies and regulators you
@@ -25,8 +27,9 @@ Through your assistant you can:
 - ask a question of your stored findings
 - read your workspace's company map and cited company profiles, dashboard figures, quarterly
   briefs and dated entries from the university and incubator pages it watches
-- start research, create a monitor, add to a watchlist, upload a document and enrich a list of
-  companies, after you approve each one
+- read your target company lists, each screened against its brief, and export one as CSV
+- start research, create a monitor, add to a watchlist, upload a document, enrich a list of
+  companies and build or change a company list, after you approve each one
 
 ## Requirements
 
@@ -48,10 +51,9 @@ listing is live in your assistant, add the server by its address.
 |---|---|---|
 | Claude | Customize, Connectors, Add custom connector, then paste the server address | Add Rodan from the Claude directory |
 | Claude Code | `/plugin marketplace add rodan-labs/rodan-mcp-plugin`, then `/plugin install rodan@rodan` | The same |
-| ChatGPT | If your plan allows custom apps, turn on developer mode in ChatGPT settings, under Apps, then create an app named Rodan with the server address and OAuth authentication | Add Rodan from the ChatGPT directory |
+| ChatGPT | Add the server address as a custom app, if your plan allows | Add Rodan from the ChatGPT directory |
 | Cursor | Copy [`plugins/cursor/mcp.json`](plugins/cursor/mcp.json) into `.cursor/mcp.json` | Add Rodan from the Cursor marketplace |
-| Gemini CLI | `gemini mcp add --scope user --transport http rodan https://mcp.rodananalytics.com/mcp`, then `/mcp auth rodan` to sign in | The same |
-| Gemini app | Not available until Google lists Rodan | Type `@Rodan` in Gemini |
+| Gemini | Not available until Google lists Rodan | Type `@Rodan` in Gemini |
 
 The first time a tool runs, your assistant opens the Rodan sign-in page. Sign in, approve the
 access it asks for and return to your chat.
@@ -78,18 +80,26 @@ tool result tells you to reconnect at
 | `omniagraph_get_quarterly_brief` | Reads a quarterly brief with its evidence and data gaps | No |
 | `omniagraph_page_watch_entries` | Reads dated entries from the university and incubator pages you watch | No |
 | `omniagraph_get_enrichment` | Reads a company enrichment job and its cited fields | No |
+| `omniagraph_list_company_lists` | Lists your target lists and how many companies fit each brief | No |
+| `omniagraph_get_company_list` | Reads one list: its brief and each company's figures, sources and screen result | No |
+| `omniagraph_export_company_list` | Returns a list as CSV for a spreadsheet | No |
 | `omniagraph_start_research` | Starts a research run. Uses credits | Yes |
 | `omniagraph_create_monitor` | Creates a scheduled monitor. Its runs use credits | Yes |
 | `omniagraph_add_to_watchlist` | Adds an entity to your watchlist | Yes |
 | `omniagraph_upload_document` | Uploads a private document | Yes |
 | `omniagraph_enrich_companies` | Starts a job that researches fields for up to 250 companies on the web | Yes |
+| `omniagraph_create_company_list` | Creates a list with a brief and looks up up to 250 companies on the web | Yes |
+| `omniagraph_add_companies_to_list` | Adds up to 250 companies to a list and looks them up on the web | Yes |
+| `omniagraph_update_list_rows` | Keeps or drops companies on a list, or sets their notes | Yes |
+| `omniagraph_update_company_list` | Renames a list or changes its brief | Yes |
 
-Eleven tools only read. The five that change your workspace are marked as such, so your
+Fourteen tools only read. The nine that change your workspace are marked as such, so your
 assistant asks you first. Answering from stored findings is free. Live answers and research
-runs use workspace credits. Enrichment researches each company on the web.
+runs use workspace credits. Enrichment and list lookups research each company on the web.
+A converted revenue on a list is marked ≈ and is for screening only.
 
-You see only the tools your role in OmniaGraph allows. A viewer sees the eleven tools that
-read. A member or owner also sees the five that change the workspace.
+You see only the tools your role in OmniaGraph allows. A viewer sees the fourteen tools that
+read. A member or owner also sees the nine that change the workspace.
 
 ## Privacy
 

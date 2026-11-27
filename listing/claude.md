@@ -24,12 +24,12 @@ Every field below with a limit in its heading is checked by `scripts/check.sh`.
 ### Step 2: Tools
 
 Nothing to type. The portal reads the tools from the server. Sign in as an OmniaGraph
-member or owner, or the portal sees only the eleven tools that read. It should show 16 tools:
+member or owner, or the portal sees only the fourteen tools that read. It should show 23 tools:
 
 | Tools | Annotation |
 |---|---|
-| `search`, `fetch`, `omniagraph_list_monitors`, `omniagraph_get_report`, `omniagraph_ask`, `omniagraph_get_run`, `omniagraph_company_intelligence`, `omniagraph_get_dashboards`, `omniagraph_get_quarterly_brief`, `omniagraph_page_watch_entries`, `omniagraph_get_enrichment` | `readOnlyHint` true, `destructiveHint` false |
-| `omniagraph_start_research`, `omniagraph_create_monitor`, `omniagraph_add_to_watchlist`, `omniagraph_upload_document`, `omniagraph_enrich_companies` | `readOnlyHint` false, `destructiveHint` true |
+| `search`, `fetch`, `omniagraph_list_monitors`, `omniagraph_get_report`, `omniagraph_ask`, `omniagraph_get_run`, `omniagraph_company_intelligence`, `omniagraph_get_dashboards`, `omniagraph_get_quarterly_brief`, `omniagraph_page_watch_entries`, `omniagraph_get_enrichment`, `omniagraph_list_company_lists`, `omniagraph_get_company_list`, `omniagraph_export_company_list` | `readOnlyHint` true, `destructiveHint` false |
+| `omniagraph_start_research`, `omniagraph_create_monitor`, `omniagraph_add_to_watchlist`, `omniagraph_upload_document`, `omniagraph_enrich_companies`, `omniagraph_create_company_list`, `omniagraph_add_companies_to_list`, `omniagraph_update_list_rows`, `omniagraph_update_company_list` | `readOnlyHint` false, `destructiveHint` true |
 
 Before you submit, check that every tool has a `title` and both hints, and that each tool name
 is 64 characters or fewer.
@@ -57,7 +57,7 @@ Each run collects public sources and any private documents you add, extracts cit
 
 Ask Claude what changed this week, search findings, briefs and private documents, read a finding with its sources, or ask a question of your stored findings. Claude can also read your workspace's company map and cited company profiles, dashboard figures with their sources, quarterly briefs with their data gaps, and dated entries from the university and incubator pages your workspace watches.
 
-Eleven tools only read. Five change your workspace, so Claude asks you first: starting research, creating a monitor, adding to a watchlist, uploading a document and enriching a list of companies. Answering from stored findings is free. Live answers and research runs use workspace credits. Enrichment researches each company on the web.
+Fourteen tools only read. Nine change your workspace or use credits, so Claude asks you first: starting research, creating a monitor, adding to a watchlist, uploading a document, enriching a list of companies, creating a company list, adding companies to a list, updating list rows and changing a list's name or brief. Answering from stored findings is free. Live answers and research runs use workspace credits. Enrichment and list lookups research each company on the web.
 
 You sign in with your Rodan account and see only the apps your account has. Each app keeps its own users and roles, so you can do only what your role in the app allows, and you need an OmniaGraph account to see findings.
 
@@ -78,7 +78,7 @@ Pick the closest of these descriptions from the list the portal shows:
 
 | Field | Enter |
 |---|---|
-| Documentation URL | `https://github.com/rodan-labs/rodan-mcp-plugin#readme` once the repository is public, or a page on `rodananalytics.com` if you publish one |
+| Documentation URL | `https://rodan.io/mcp` |
 | Privacy policy URL | `https://rodan.io/legal-privacy/privacy-policy` |
 | Support contact | `support@rodananalytics.com` |
 | Icon | `assets/rodan-icon-512.png` |
@@ -95,7 +95,7 @@ Catch up on what changed in the markets, companies and regulators you follow. Ch
 | Question | Answer |
 |---|---|
 | What users need before they connect | A Rodan account with access to OmniaGraph. Rodan is for business use. Reviewers: a ready-made account is in the reviewer instructions |
-| Does the connector read data, write data or both | Both. Eleven tools only read. Five tools change the workspace: starting research, creating a monitor, adding to a watchlist, uploading a document and starting a company enrichment job |
+| Does the connector read data, write data or both | Both. Fourteen tools only read. Nine tools change the workspace or use credits: starting research, creating a monitor, adding to a watchlist, uploading a document, starting a company enrichment job, creating a company list, adding companies to a list, updating list rows and changing a list's name or brief |
 
 ### Step 5: Company
 
@@ -175,8 +175,8 @@ each tool call. Results pass through it and are not stored.
 #### Acknowledgement 7: Public documentation
 
 Public documentation exists by your publish date. A blog post or help-centre article is enough.
-For Rodan: the repository README is documentation once the repository is public. A page on
-`rodananalytics.com` is better and is your job.
+For Rodan: the public documentation is at `https://rodan.io/mcp`. It lists all 23 tools, which
+14 only read and which 9 ask first, with setup, sign-in, privacy and troubleshooting.
 
 ## 2. Plugin bundle
 

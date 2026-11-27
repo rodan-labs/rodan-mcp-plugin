@@ -55,7 +55,7 @@ Cited research you can check
 #### Long description (max 4,000 characters)
 
 ```text
-Rodan connects ChatGPT to your Rodan account. Today it gives you OmniaGraph, which runs monitors: repeated research on the markets, companies and regulators your business follows. Ask what changed, read reports and briefs, and search findings. You can also read your workspace's company map and cited company profiles, dashboard figures, quarterly briefs and dated entries from the university and incubator pages it watches. Every finding carries its sources and an OmniaScore, a deterministic 0 to 100 measure of how strong its evidence is. Fixed rules calculate the OmniaScore, not an AI model. You sign in with your Rodan account, and you only see the apps you have. Answering from your stored findings is free. Starting research, creating a monitor, adding to a watchlist, uploading a document and enriching a list of companies change your workspace, so ChatGPT asks you first. Live answers and research runs use workspace credits. Rodan is for business use.
+Rodan connects ChatGPT to your Rodan account. Today it gives you OmniaGraph, which runs monitors: repeated research on the markets, companies and regulators your business follows. Ask what changed, read reports and briefs, and search findings. You can also read your workspace's company map and cited company profiles, dashboard figures, quarterly briefs and dated entries from the university and incubator pages it watches. Every finding carries its sources and an OmniaScore, a deterministic 0 to 100 measure of how strong its evidence is. Fixed rules calculate the OmniaScore, not an AI model. You sign in with your Rodan account, and you only see the apps you have. Answering from your stored findings is free. Starting research, creating a monitor, adding to a watchlist, uploading a document, enriching companies and building or changing company lists change your workspace, so ChatGPT asks you first. Live answers and research runs use workspace credits. Rodan is for business use.
 ```
 
 #### Developer name (max 80 characters)
@@ -120,9 +120,9 @@ their briefs. Prompt 3 runs live web research on a public company, so it does no
 the demo data, and the job can take a few minutes. If the demo workspace changes, change the
 prompts in `plugin.json` and in this table to match what it holds, then run `scripts/check.sh`.
 
-The demo workspace has no dashboards, quarterly briefs or page watches, and private documents
-are turned off in it. So no test case uses `omniagraph_get_dashboards`,
-`omniagraph_get_quarterly_brief`, `omniagraph_page_watch_entries` or
+The demo workspace has no dashboards, quarterly briefs, page watches or company lists, and
+private documents are turned off in it. So no test case uses `omniagraph_get_dashboards`,
+`omniagraph_get_quarterly_brief`, `omniagraph_page_watch_entries`, the company list tools or
 `omniagraph_upload_document`. A reviewer who calls them sees an empty list or a message that
 private documents are not enabled.
 

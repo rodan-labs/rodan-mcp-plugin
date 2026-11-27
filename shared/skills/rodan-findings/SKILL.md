@@ -1,6 +1,6 @@
 ---
 name: rodan-findings
-description: Answer questions about the markets, companies and regulators a business follows, using cited Rodan findings, company profiles, dashboards and quarterly briefs. Use when the user asks what changed in a market, what a monitor found, or for evidence on a company, regulation or topic, and when explaining an OmniaScore.
+description: Answer questions about the markets, companies and regulators a business follows, using cited Rodan findings, company profiles, target lists screened against a brief, dashboards and quarterly briefs. Use when the user asks what changed in a market, what a monitor found, or for evidence on a company, regulation or topic, and when explaining an OmniaScore.
 ---
 
 # Use Rodan findings
@@ -34,6 +34,11 @@ For the workspace's other stored research:
   the workspace watches. A new entry means first seen on the page, not a newly founded company.
 - `omniagraph_get_enrichment` reads an enrichment job's progress and its fields. A field
   marked unknown stays unknown. Do not fill it from memory.
+- `omniagraph_list_company_lists` lists the user's target lists. `omniagraph_get_company_list`
+  reads one list's brief and rows; pass `bucket` (`fits`, `check`, `outside` or `unresolved`)
+  to read one screen result. Give each figure with its year and source. An amount marked ≈ is
+  converted to the brief's currency for screening only: quote the reported figure.
+  `omniagraph_export_company_list` returns the list as CSV.
 
 Rodan shows only the tools for the apps the user has connected. If a result says the
 connection has expired, tell the user to reconnect at
@@ -62,9 +67,11 @@ is. Fixed rules calculate it. An AI model does not generate it.
 ## Ask before you change anything
 
 Ask the user before you call `omniagraph_start_research`, `omniagraph_create_monitor`,
-`omniagraph_add_to_watchlist`, `omniagraph_upload_document` or
-`omniagraph_enrich_companies`. These change the workspace. Research runs use credits, and
-enrichment researches each company on the web. Also ask before you call `omniagraph_ask`
+`omniagraph_add_to_watchlist`, `omniagraph_upload_document`,
+`omniagraph_enrich_companies`, `omniagraph_create_company_list`,
+`omniagraph_add_companies_to_list`, `omniagraph_update_list_rows` or
+`omniagraph_update_company_list`. These change the workspace. Research runs use credits, and
+enrichment and list lookups research each company on the web. Also ask before you call `omniagraph_ask`
 with `live=true`, because live research uses credits.
 
 If a tool reports a rate limit, wait for the time it states before you call again.

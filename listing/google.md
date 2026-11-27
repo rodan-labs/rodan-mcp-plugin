@@ -152,11 +152,11 @@ Google needs seeded data and no two-factor step.
 
 | Setting | Enter |
 |---|---|
-| Sync tools | Sign in with a developer account that can reach every tool: an OmniaGraph member or owner. A viewer reaches only the eleven tools that read, and tools it cannot reach do not sync. Expect 16 tools |
+| Sync tools | Sign in with a developer account that can reach every tool: an OmniaGraph member or owner. A viewer reaches only the fourteen tools that read, and tools it cannot reach do not sync. Expect 23 tools |
 | Countries and regions | United Kingdom and United States. Your decision to change |
 | Languages | English |
 | Products | Gemini app and Search, as the console offers |
-| User confirmation | Leave on for the five tools that change the workspace: `omniagraph_start_research`, `omniagraph_create_monitor`, `omniagraph_add_to_watchlist`, `omniagraph_upload_document` and `omniagraph_enrich_companies`. The console selects it when a tool's annotations set `destructiveHint` to true, and the Rodan server sets it on all five |
+| User confirmation | Leave on for the nine tools that change the workspace: `omniagraph_start_research`, `omniagraph_create_monitor`, `omniagraph_add_to_watchlist`, `omniagraph_upload_document`, `omniagraph_enrich_companies`, `omniagraph_create_company_list`, `omniagraph_add_companies_to_list`, `omniagraph_update_list_rows` and `omniagraph_update_company_list`. The console selects it when a tool's annotations set `destructiveHint` to true, and the Rodan server sets it on all nine |
 | Additional context (locale, location) | Request none. Rodan needs none, and over-asking can fail review |
 
 ## Step 8 and 9: Test and review
