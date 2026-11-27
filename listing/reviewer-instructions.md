@@ -56,10 +56,9 @@ The last two rows change the demo workspace and run live research. They are safe
 - Rodan shows only the tools for apps the account has connected. If OmniaGraph is not
   connected, you will see no OmniaGraph tools. With OmniaGraph connected, the account sees 23
   tools: fourteen that read and nine that change the workspace.
-- The demo workspace has no dashboards, quarterly briefs, page watches or company lists, so
-  `omniagraph_get_dashboards`, `omniagraph_get_quarterly_brief`,
-  `omniagraph_page_watch_entries` and `omniagraph_list_company_lists` return an empty list. Private documents are turned off in it,
-  so `omniagraph_upload_document` returns a message that they are not enabled.
+- The demo workspace holds two monitors, one dashboard, one quarterly brief and one page
+  watch, and private documents are turned on. It has no company lists yet, so
+  `omniagraph_list_company_lists` returns an empty list until you create one.
 - Calls that use credits are limited per minute and per day. If a call is refused, the
   message says when to try again.
 - Results go to the assistant you are testing, and Rodan does not store them.
